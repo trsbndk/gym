@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Мій зал</title>
+<style>
+:root{--bg:#f2f3f0;--card:#fff;--soft:#e9ebe6;--tx:#14171a;--mut:#5f686c;--ac:#d9481c;--ac2:#ff7a45;--ok:#1f8a4c;--line:#e0e3de;--mus:#c6ccc9;--sh:0 1px 2px #0000000d,0 8px 24px #0000000d}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0e10;--card:#171a1d;--soft:#22272b;--tx:#f1f4f3;--mut:#9aa5a8;--ac:#ff6a3d;--ac2:#ff9466;--ok:#46c97c;--line:#272d31;--mus:#434c51;--sh:none}}
+:root[data-theme=dark]{--bg:#0c0e10;--card:#171a1d;--soft:#22272b;--tx:#f1f4f3;--mut:#9aa5a8;--ac:#ff6a3d;--ac2:#ff9466;--ok:#46c97c;--line:#272d31;--mus:#434c51;--sh:none}
+:root[data-theme=light]{--bg:#f2f3f0;--card:#fff;--soft:#e9ebe6;--tx:#14171a;--mut:#5f686c;--ac:#d9481c;--ac2:#ff7a45;--ok:#1f8a4c;--line:#e0e3de;--mus:#c6ccc9;--sh:0 1px 2px #0000000d,0 8px 24px #0000000d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 180px)}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 14px}h2{font-size:19px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;background:var(--soft);border-radius:16px;padding:10px 14px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
+button:active{transform:scale(.96)}button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700}
+:root[data-theme=dark] button.p{color:#1a0b05}@media(prefers-color-scheme:dark){button.p{color:#1a0b05}}
+button.on{background:var(--tx);color:var(--bg);font-weight:600}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input,textarea{width:100%;background:var(--soft);border:2px solid transparent;border-radius:16px;padding:12px;min-width:0}input:focus,textarea:focus{border-color:var(--ac);outline:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.chips button{white-space:nowrap;border-radius:99px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:0 0 auto}
+.card{background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:14px;margin-bottom:12px}
+.mut,.ex small{color:var(--mut);display:block;font-size:14px}
+.ex{display:flex;gap:12px;width:100%;text-align:left;justify-content:flex-start;margin-bottom:10px;padding:10px;background:var(--card);box-shadow:var(--sh);border-radius:20px}
+.ex>span{flex:1;font-weight:600}.ex small{font-weight:400}.ex img{width:88px;height:70px;object-fit:cover;border-radius:12px}
+.slot .ex{padding:0;background:none;box-shadow:none}.slot.ok{opacity:.65}.slot .row .fix{min-width:130px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tag{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:99px;padding:2px 9px;font-size:13px;font-weight:500;color:var(--tx)}.tag .i{width:14px;height:14px}.tag.g{color:var(--ok)}
+.hero{display:flex;gap:16px;align-items:center}.ring{width:84px;height:84px;flex:none}.ring text{fill:var(--tx);font-weight:700;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.stats .card{margin:0;padding:12px 8px;text-align:center}.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:var(--mut)}.stats .i{color:var(--ac)}
+details.tip{background:var(--soft);border-radius:16px;margin-bottom:12px;font-size:14px}details.tip summary,.alt summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;cursor:pointer;list-style:none;font-weight:600}details.tip p{margin:0;padding:0 14px 12px;color:var(--mut)}summary::-webkit-details-marker{display:none}summary .i{color:var(--ac)}
+.hint{display:flex;gap:10px;align-items:flex-start;border:2px dashed var(--ac)}.hint>.i{color:var(--ac);margin-top:2px}.hint button{min-height:44px;min-width:44px}
+.step{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;margin-bottom:10px}.step input{text-align:center;font-size:28px;font-weight:700;padding:6px}.step button{min-height:58px}.step button .i{width:26px;height:26px}
+label{font-size:14px;color:var(--mut)}label input{font-size:20px;color:var(--tx)}
+.big{width:100%;min-height:58px;font-size:18px}
+.top{position:sticky;top:env(safe-area-inset-top);z-index:2;padding:6px 0}.top button{box-shadow:0 2px 12px #0003;background:var(--card)}
+.body{display:flex;justify-content:center;gap:16px;margin:8px 0}.body svg{width:48%;max-width:200px}
+.body .m{fill:var(--mus);cursor:pointer;stroke:var(--card);stroke-width:1.5}.body .m.on{fill:var(--ac)}.body .s{fill:var(--line)}.body text{fill:var(--mut);font-size:13px}
+.anim{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/2}
+.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.anim img+img{animation:f 2.4s infinite}.anim.pause img+img{animation-play-state:paused}
+@keyframes f{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+ol.tech{margin:0;padding-left:22px}ol.tech li{margin:6px 0}ol.tech li::marker{color:var(--ac);font-weight:700}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:536px;margin:auto;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;box-shadow:0 8px 30px #0003;display:flex;padding:6px;z-index:3}
+nav button{flex:1;flex-direction:column;gap:2px;background:none;font-size:11px;padding:6px 0;min-height:54px;color:var(--mut);border-radius:20px}nav button .i{width:24px;height:24px}nav button.on{background:var(--soft);color:var(--ac)}
+#timer{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 86px);max-width:536px;margin:auto;background:var(--tx);color:var(--bg);border-radius:22px;padding:10px 14px;display:none;z-index:4;overflow:hidden;box-shadow:0 8px 30px #0005}
+#timer b{font-size:30px;font-variant-numeric:tabular-nums}#timer button{background:#8884;color:inherit}#bar{position:absolute;left:0;bottom:0;height:4px;background:var(--ac2)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 10px);background:var(--ok);color:#fff;border-radius:99px;padding:8px 16px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}@media(prefers-color-scheme:dark){#toast{color:#04130a}}#toast.show{opacity:1}
+#status{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){button{transition:none}.anim img+img{animation-duration:4s}}
+.sets{display:flex;flex-wrap:wrap;gap:8px}.sets button{min-height:48px;font-variant-numeric:tabular-nums}.sets button.next{outline:2px solid var(--ac)}
+.editing{outline:3px solid var(--ac)}.cmp{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cmp:last-child{border:0}
+.stats button.card{display:block;border:0;width:100%;line-height:1.45}.stats button .i{display:block;margin:auto}.stats button span .i{display:inline;width:14px;height:14px;vertical-align:-2px;color:var(--mut)}
+#sheet{position:fixed;inset:0;background:#0008;z-index:6;display:none;align-items:flex-end;justify-content:center}#sheet.show{display:flex}
+#sheet>div{background:var(--card);border-radius:28px 28px 0 0;width:100%;max-width:560px;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px)}#sheet h2{margin:0 0 8px}#sheet p{margin:0 0 16px;color:var(--mut)}
+.ex.rec{border:2px solid var(--rc);background:color-mix(in srgb,var(--rc) 14%,var(--card))}.ex.r2{--rc:var(--ac)}.ex.r1{--rc:var(--ok)}
+.badge{display:flex;width:fit-content;align-items:center;gap:4px;border-radius:99px;padding:2px 10px 2px 8px;margin-bottom:5px;font-size:12px;font-weight:700;color:var(--card);background:var(--tx)}.badge .i{width:14px;height:14px}.badge.b2 .i{fill:currentColor}.badge.b2{background:var(--ac)}.badge.b1{background:var(--ok)}
+:root[data-theme=light] .badge{color:#fff}
+</style></head><body><main id="app"></main>
+<div id="toast" role="status"></div>
+<div id="sheet" data-a="close"><div role="dialog" aria-modal="true" aria-labelledby="st"><h2 id="st"></h2><p id="sx"></p><button class="p big" data-a="close">Зрозуміло</button></div></div>
+<div id="timer" aria-label="Таймер відпочинку"><div class="row"><span class="fix" data-i="clock"></span><b id="tv"></b><button class="fix" data-a="tplus">+30 с</button><button class="fix" data-a="tstop">Пропустити</button></div><i id="bar"></i></div>
+<nav aria-label="Меню"><button data-a="tab" data-v="today"><span data-i="bell"></span>Тренування</button><button data-a="tab" data-v="map"><span data-i="body"></span>Вправи</button><button data-a="tab" data-v="log"><span data-i="cal"></span>Журнал</button><button data-a="tab" data-v="me"><span data-i="user"></span>Я</button></nav>
+<script>
+const EX=/*DATA*/;
+const BY=Object.fromEntries(EX.map(e=>[e.id,e]));
+const MU={chest:'Груди',back:'Спина',shoulders:'Плечі',biceps:'Біцепс',triceps:'Трицепс',forearms:'Передпліччя',abs:'Прес',quads:'Квадрицепс і привідні',hams:'Задня поверхня стегна',glutes:'Сідниці',calves:'Литки'};
+const EQ={b:'Штанга',d:'Гантелі',c:'Блок',m:'Тренажер',w:'Власна вага',z:'Сміт',e:'EZ-гриф'};
+const ATT={r:'Канат',s:'Пряма рукоять',v:'V / вузька',h:'Окремі рукояті',o:'Одна рука / нога'};
+const hasA=(e,k)=>!k||(e.a||'').includes(k);
+const eqTxt=e=>EQ[e.q]+[...(e.a||'')].map(k=>' · '+ATT[k]).join('');
+function attChips(list,sel,act){const k=Object.keys(ATT).filter(k=>list.some(e=>hasA(e,k)));return k.length?`<span class="mut">Спорядження та варіант</span><div class="chips">${[['','Будь-яке'],...k.map(v=>[v,ATT[v]])].map(([v,n])=>`<button class="${v===sel?'on':''}" data-a="${act}" data-v="${v}">${n}</button>`).join('')}</div>`:''}
+// [вправа, підходи, мін, макс, відпочинок с, заміна]
+const PLANS={
+'День 1: верх і прес':[['Barbell_Bench_Press_-_Medium_Grip',4,6,10,150,'Dumbbell_Bench_Press'],['Pullups',4,6,10,150,'Wide-Grip_Lat_Pulldown'],['Incline_Dumbbell_Press',3,8,12,120,'Barbell_Incline_Bench_Press_-_Medium_Grip'],['Seated_Cable_Rows',4,8,12,120,'One-Arm_Dumbbell_Row'],['Butterfly',2,10,15,90,'Dumbbell_Flyes'],['Side_Lateral_Raise',3,12,15,60,'Standing_Low-Pulley_Deltoid_Raise'],['Barbell_Curl',3,8,12,90,'Dumbbell_Bicep_Curl'],['Triceps_Pushdown_-_Rope_Attachment',3,10,15,90,'Lying_Dumbbell_Tricep_Extension'],['Hammer_Curls',2,10,12,60,'Cable_Hammer_Curls_-_Rope_Attachment'],['Cable_Crunch',4,10,15,60,'Crunches']],
+'День 2: ноги':[['Barbell_Squat',4,6,10,180,'Hack_Squat'],['Romanian_Deadlift',4,8,10,150,'Stiff-Legged_Dumbbell_Deadlift'],['Leg_Press',3,10,12,120,'Dumbbell_Lunges'],['Lying_Leg_Curls',3,10,15,90,'Seated_Leg_Curl'],['Leg_Extensions',3,12,15,90,'Single-Leg_Leg_Extension'],['Butt_Lift_Bridge',3,10,15,90,'Pull_Through'],['Standing_Calf_Raises',4,10,15,60,'Standing_Dumbbell_Calf_Raise']]};
+// meta[день] = {done:{слот:true|false}, swap:{слот:[вибрані заміни, остання активна]}}
+const meta=(d=day())=>S.meta[d]||{};
+const cur_=x=>{const l=(meta().swap||{})[x[0]];const i=l&&l[l.length-1];return BY[i]?i:x[0]};
+const ids=(x,d=day())=>{const w=meta(d).swap||{},taken=Object.entries(w).filter(([k])=>k!==x[0]).flatMap(([,l])=>l);return new Set([x[0],taken.includes(x[5])?null:x[5],...(w[x[0]]||[])].filter(Boolean))};
+// тип вправи визначає норму: базова (кілька суглобів) чи ізольована
+const COMPOUND=['press','tpress','row','pulldown','squat','legpress','lunge','hinge'];
+const isComp=id=>COMPOUND.includes(BY[id].f);
+const norm=id=>{const e=BY[id];if(id==='Plank')return[id,3,20,60,60];
+ if(isComp(id))return(['b','z'].includes(e.q)&&['press','squat','hinge'].includes(e.f))?[id,3,6,10,150]:[id,3,8,12,120];
+ return[id,3,10,15,['calf','abs','wrist'].includes(e.f)?60:75]};
+// норма слота з поправкою на вибрану заміну; кількість підходів не змінюється
+const rx=(x,id)=>{const r=x.slice(0,5);if(id===x[0])return r;
+ if(id==='Plank'||isComp(id)!==isComp(x[0])){const n=norm(id);r[2]=n[2];r[3]=n[3];r[4]=isComp(id)?Math.max(x[4],120):Math.min(x[4],n[4]===60?60:90)}return r};
+const unit=id=>id==='Plank'?' с':'';
+const slot=id=>{const a=Object.values(PLANS).flat(),x=a.find(v=>cur_(v)===id)||a.find(v=>ids(v).has(id));return x&&rx(x,id)};
+const count=(x,d=day())=>{const s=ids(x,d);return (S.days[d]||[]).filter(v=>s.has(v.e)).length};
+const isDone=x=>{const m=(meta().done||{})[x[0]];return m===undefined?count(x)>=x[1]:m};
+function setMeta(k,id,v){const d=day();S.days[d]=S.days[d]||[];const m=S.meta[d]=S.meta[d]||{};(m[k]=m[k]||{})[id]=v;changed(d)}
+const $=s=>document.querySelector(s);
+const IC={bell:'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12',body:'M12 3a2 2 0 100 4 2 2 0 000-4M5 9l7 1 7-1M12 10v5M12 15l-4 6M12 15l4 6',cal:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',user:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0',check:'M5 12l5 5 9-10',swap:'M4 8h15l-4-4M20 16H5l4 4',back:'M15 5l-7 7 7 7',plus:'M12 5v14M5 12h14',minus:'M5 12h14',clock:'M12 4a9 9 0 100 18 9 9 0 000-18M12 8v5l3 2M9 2h6',info:'M12 3a9 9 0 100 18 9 9 0 000-18M12 11v6M12 7v.1',x:'M6 6l12 12M18 6L6 18',fire:'M12 3c1 5 7 6 6 12a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 2 2s2-3 1-8',layers:'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5',up:'M4 17l6-6 4 4 6-8M15 7h5v5',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trophy:'M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v5M8 20h8',star:'M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9z',copy:'M9 9h11v11H9zM5 15H4V4h11v1'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const tag=(i,s,c='')=>`<span class="tag ${c}">${ic(i)}${s}</span>`;
+const tip=(h,s)=>`<details class="tip"><summary>${ic('info')}${h}</summary><p>${s}</p></details>`;
+const back=`<div class="top"><button data-a="back">${ic('back')}Назад</button></div>`;
+let tt=0;function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const KEY='gym-v1';let S={days:{},dirty:{},prof:null,meta:{}},storeOk=true;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){storeOk=false}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOk=false}};
+let col=null,sync='Дані зберігаються на цьому пристрої',busy={};
+async function push(d){ if(!col||busy[d])return; busy[d]=1;
+ try{while(S.dirty[d]){const v=S.dirty[d];await col.doc(d).set(d==='profile'?S.prof:{sets:S.days[d]||[],m:S.meta[d]||{}});if(S.dirty[d]===v){delete S.dirty[d];persist()}}}
+ catch(e){sync='Не вдалося синхронізувати, дані є на пристрої';status()}
+ busy[d]=0}
+function changed(d){S.dirty[d]=(S.dirty[d]||0)+1;persist();push(d)}
+const status=()=>{const e=$('#status');if(e)e.textContent=storeOk||col?sync:'Увага: браузер не зберігає дані'};
+(async()=>{try{if(!window.claude)return;const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();if(!db||!id)return;
+ col=db.collection('data/users/'+id);
+ col.onSnapshot(q=>{q.docs.forEach(x=>{if(S.dirty[x.id])return;const v=JSON.parse(JSON.stringify(x.data()));if(x.id==='profile')S.prof=v;else{S.days[x.id]=v.sets||[];S.meta[x.id]=v.m||{}}});
+  if(!q.metadata.fromCache){const have=new Set(q.docs.map(x=>x.id));Object.keys(S.days).forEach(d=>{if(!have.has(d)&&!S.dirty[d])S.dirty[d]=1});if(S.prof&&!have.has('profile')&&!S.dirty.profile)S.dirty.profile=1;Object.keys(S.dirty).forEach(push);sync='Синхронізується з вашим акаунтом Claude'}
+  persist();if(!cur&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName))render();status()},()=>{sync='Синхронізація недоступна, дані є на пристрої';status()});
+}catch(e){}})();
+let tab='today',swapping=null,pick=null,muscle='chest',equip='',cur=null,q='';
+const P=(m,d)=>`<path class="m ${m===muscle?'on':''}" data-a="mus" data-v="${m}" d="${d}"><title>${MU[m]}</title></path>`;
+const both=(m,d)=>P(m,d)+`<g transform="matrix(-1 0 0 1 160 0)">${P(m,d)}</g>`;
+function body(front){
+ const base='<circle class="s" cx="80" cy="24" r="18"/><rect class="s" x="72" y="40" width="16" height="14"/>';
+ const sh=both('shoulders','M52 56Q32 56 30 80L47 84Q49 68 58 58Z');
+ const fore=both('forearms','M27 120L41 123L31 168L19 165Z');
+ const calf=both('calves','M55 264Q71 262 73 276L69 330L60 330Q50 292 55 264Z');
+ return `<svg viewBox="0 0 160 360" role="img" aria-label="${front?'Вигляд спереду':'Вигляд ззаду'}">${base}${sh}${fore}${calf}`+
+ (front? both('chest','M60 57H79V90Q62 96 49 83Q50 66 60 57Z')+both('biceps','M30 82L47 86L42 120L27 117Z')+P('abs','M60 96Q80 101 100 96L96 164Q80 176 64 164Z')+both('quads','M62 170L79 182L74 258L56 258Q47 205 62 170Z')
+ : P('back','M60 56H100L113 84L98 138L80 148L62 138L47 84Z')+both('triceps','M30 82L47 86L42 120L27 117Z')+both('glutes','M62 152L79 153V193Q62 204 55 187Q54 167 62 152Z')+both('hams','M55 199Q68 207 78 197L74 258L56 258Z'))+
+ `<text x="80" y="352" text-anchor="middle">${front?'Спереду':'Ззаду'}</text></svg>`}
+// 2 = вправа з програми, 1 = рекомендована заміна
+const recOf=id=>{const a=Object.values(PLANS).flat();return a.some(x=>x[0]===id)?2:a.some(x=>x[5]===id)?1:0};
+const badge=r=>r?`<span class="badge b${r}">${ic(r===2?'star':'check')}${r===2?'З вашої програми':'Рекомендовано'}</span>`:'';
+const item=e=>{const r=recOf(e.id);return `<button class="ex${r?' rec r'+r:''}" data-a="open" data-v="${e.id}"><img loading="lazy" src="${e.i[0]}" alt=""><span>${badge(r)}${e.n}<small>${MU[e.m]} · ${eqTxt(e)}</small></span></button>`};
+const base=()=>EX.filter(e=>(q?e.n.toLowerCase().includes(q.toLowerCase()):e.m===muscle)&&(!equip||e.q===equip));
+const found=()=>base().filter(e=>hasA(e,att));
+const listHTML=()=>attChips(base(),att,'att')+`<h2>${q?'Результати пошуку':MU[muscle]} <span class="tag">${found().length}</span></h2>`+(found().sort((a,b)=>recOf(b.id)-recOf(a.id)).map(item).join('')||'<p class="mut">Немає вправ із такими фільтрами. Оберіть інші.</p>');
+const sets=id=>Object.keys(S.days).sort().reverse().map(d=>[d,S.days[d].filter(s=>s.e===id)]).filter(x=>x[1].length);
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long',weekday:'short'});
+const setTxt=s=>(s.w?s.w+' кг × ':'')+s.r;
+function chart(h){const v=h.slice(0,12).reverse().map(([d,a])=>Math.max(...a.map(s=>s.w||s.r)));if(v.length<2)return'';
+ const wt=h.some(x=>x[1].some(s=>s.w)),mx=Math.max(...v),mn=Math.min(...v),pt=v.map((y,i)=>[8+i*304/(v.length-1),70-(mx===mn?.5:(y-mn)/(mx-mn))*55]);
+ return `<div class="card"><span class="mut">${wt?'Найбільша вага, кг':'Найбільше повторень'}: від ${v[0]} до ${v[v.length-1]}</span><svg viewBox="0 0 320 80" width="100%"><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${pt.join(' ')}"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ac)"/>`).join('')}</svg></div>`}
+const rows=(d,a)=>a.map((s,i)=>`<div class="row"><span class="fix tag">${i+1}</span><b>${esc(setTxt(s))}</b><button class="fix" data-a="edit" data-v="${d}|${s.t}" aria-label="Редагувати підхід ${i+1}">${ic('edit')}</button><button class="fix" data-a="del" data-v="${d}|${s.t}" aria-label="Видалити підхід ${i+1}">${ic('x')}</button></div>`).join('<div style="height:8px"></div>');
+const chips=(d,a,next=-1)=>`<div class="sets">${a.map((s,i)=>`<button class="${i===next?'next':''}" data-a="edit" data-v="${d}|${s.t}" aria-label="Редагувати підхід ${i+1}: ${esc(setTxt(s))}">${esc(setTxt(s))}</button>`).join('')}</div>`;
+const stepper=(id,label,val,step,mode)=>`<label for="${id}">${label}</label><div class="step"><button data-a="step" data-v="${id}|${-step}" aria-label="${label}: менше">${ic('minus')}</button><input id="${id}" inputmode="${mode}" value="${val}" placeholder="0"><button data-a="step" data-v="${id}|${step}" aria-label="${label}: більше">${ic('plus')}</button></div>`;
+function detail(){const e=BY[cur],h=sets(cur),t=day(),td=(S.days[t]||[]).filter(s=>s.e===cur),prev=h.find(v=>v[0]<t),x=slot(cur),nr=x||norm(cur);
+ const ed=edit&&(S.days[edit.d]||[]).find(s=>s.t===edit.t&&s.e===cur),base=ed||td[td.length-1]||(prev&&prev[1][0]);
+ const before=prev?`<div class="card"><b>Минулого разу</b><span class="mut" style="margin-bottom:8px">${fmt(prev[0])}. Торкніться підходу, щоб підставити ці цифри.</span><div class="sets">${prev[1].map((s,i)=>`<button class="${i===td.length?'next':''}" data-a="use" data-v="${s.w}|${s.r}">${i+1}) ${esc(setTxt(s))}</button>`).join('')}</div></div>`:'';
+ return `${back}<h1>${e.n}</h1><div class="tags" style="margin-bottom:12px">${tag('body',MU[e.m])}${tag('bell',eqTxt(e))}</div><div class="anim" data-a="pause"><img src="${e.i[0]}" alt="Початкове положення"><img src="${e.i[1]||e.i[0]}" alt="Кінцеве положення"></div><span class="mut" style="margin:6px 0 14px">Торкніться фото, щоб зупинити або продовжити.</span>
+ ${advice(cur)}${before}<div id="form" class="card${ed?' editing':''}">${ed?`<b style="display:block;margin-bottom:8px">Редагування підходу, ${fmt(edit.d)}</b>`:''}${stepper('w','Вага, кг',base&&base.w||'',2.5,'decimal')}${stepper('r',cur==='Plank'?'Секунди':'Повторення',base?base.r:nr[2],1,'numeric')}<button class="p big" data-a="add">${ic('check')}${ed?'Зберегти зміни':'Записати підхід'}</button>
+ ${ed?'<button class="big" data-a="cancel" style="margin-top:8px">Скасувати</button>':`<span class="mut" style="margin:12px 0 6px">Запустити відпочинок вручну</span><div class="row">${[60,90,120,180].map(s=>`<button data-a="rest" data-v="${s}">${s} с</button>`).join('')}</div>`}</div>
+ ${td.length?`<h2>${ic('layers')}Сьогодні</h2><div class="card">${rows(t,td)}</div>`:''}
+ ${x?`<button class="big ${isDone(x)?'on':''}" data-a="mark" data-v="${x[0]}" style="margin-bottom:12px">${ic('check')}${isDone(x)?'Виконано (скасувати)':'Вправу виконано'}</button>`:''}
+ <h2>${ic('info')}Техніка</h2><div class="card"><ol class="tech">${e.t.map(v=>`<li>${v}</li>`).join('')}</ol></div>${h.length>1?`<h2>${ic('up')}Прогрес</h2>`+chart(h)+h.filter(v=>v[0]!==t).slice(0,5).map(([d,a])=>`<div class="card"><span class="mut" style="margin-bottom:8px">${fmt(d)}</span>${chips(d,a)}</div>`).join(''):''}`}
+const planOf=d=>{const n=Object.keys(PLANS),c=n.map(k=>PLANS[k].filter(x=>(meta(d).done||{})[x[0]]||count(x,d)).length);return c[0]||c[1]?n[c[1]>c[0]?1:0]:null};
+const vol=a=>Math.round(a.reduce((s,v)=>s+v.w*v.r,0));
+const num=v=>v.toLocaleString('uk-UA');
+function summary(d){const a=S.days[d]||[],n=planOf(d),before=Object.keys(S.days).filter(k=>k<d&&S.days[k].length).sort().reverse(),pd=before.find(k=>planOf(k)===n),pa=pd?S.days[pd]:null;
+ const ts=a.map(s=>s.t),min=ts.length>1?Math.round((Math.max(...ts)-Math.min(...ts))/60000):0;
+ const ex=[...new Set(a.map(s=>s.e))].filter(i=>BY[i]);
+ const best=l=>l.reduce((b,s)=>!b||s.w>b.w||(s.w===b.w&&s.r>b.r)?s:b,null);
+ const rec=ex.map(i=>{const now=best(a.filter(s=>s.e===i)),old=best(before.flatMap(k=>S.days[k]).filter(s=>s.e===i));return old&&(now.w>old.w||(!now.w&&!old.w&&now.r>old.r))?[i,old,now]:null}).filter(Boolean);
+ const diff=(x,y)=>x===y?'без змін':(x>y?'+':'−')+num(Math.abs(x-y));
+ return `${back}<span class="mut">${fmt(d)}${n?' · '+n:''}</span><h1>Підсумок</h1>
+ <div class="stats"><button class="card" data-a="why" data-v="time">${ic('clock')}<b>${min?min+' хв':'—'}</b><span>тривалість ${ic('info')}</span></button><div class="card">${ic('layers')}<b>${a.length}</b><span>підходів</span></div><div class="card">${ic('bell')}<b>${num(vol(a))}</b><span>кг загалом</span></div></div>
+ <h2>${ic('trophy')}Нові рекорди</h2><div class="card">${rec.length?rec.map(([i,o,w])=>`<div class="cmp"><span>${BY[i].n}</span><b>${esc(setTxt(o))} → ${esc(setTxt(w))}</b></div>`).join(''):'<span class="mut">Цього разу без нових рекордів. Вони зʼявляються, коли ви перевищуєте попередню найбільшу вагу (для вправ без ваги: повторення).</span>'}</div>
+ <h2>${ic('up')}Порівняно з минулим разом</h2><div class="card">${pa?`<span class="mut">${fmt(pd)}</span><div class="cmp"><span>Підходи</span><b>${diff(a.length,pa.length)}</b></div><div class="cmp"><span>Піднята вага, кг</span><b>${diff(vol(a),vol(pa))}</b></div>`+ex.map(i=>{const o=best(pa.filter(s=>s.e===i)),w=best(a.filter(s=>s.e===i));return `<div class="cmp"><span>${BY[i].n}<span class="mut">найкращий підхід</span></span><b style="text-align:right">${o?esc(setTxt(o))+' → ':''}${esc(setTxt(w))}</b></div>`}).join(''):'<span class="mut">Це перше таке тренування в журналі. Порівняння буде наступного разу.</span>'}</div>`}
+const done=id=>(S.days[day()]||[]).filter(s=>s.e===id).length;
+function suggest(){const names=Object.keys(PLANS);
+ for(const d of Object.keys(S.days).sort().reverse()){const c=names.map(n=>PLANS[n].filter(x=>(meta(d).done||{})[x[0]]||count(x,d)).length);if(c[0]||c[1]){const i=c[1]>c[0]?1:0;return names[d===day()?i:1-i]}}return names[0]}
+function today(){const n=pick||suggest(),p=PLANS[n],left=p.filter(x=>!isDone(x)),fin=p.length-left.length;
+ const card=x=>{const id=cur_(x),k=p.indexOf(x),ok=isDone(x),c=count(x),r=rx(x,id);
+  return `<div class="card slot${ok?' ok':''}"><button class="ex" data-a="open" data-v="${id}"><img src="${BY[id].i[0]}" alt=""><span>${k+1}. ${BY[id].n}<span class="tags">${tag('layers',`${r[1]} × ${r[2]}–${r[3]}${unit(id)}`)}${tag('clock',r[4]+' с')}${c?tag('check',`${c} з ${x[1]}`,'g'):''}${id!==x[0]?tag('swap','заміна'):''}</span></span></button><div class="row" style="margin-top:10px"><button data-a="mark" data-v="${x[0]}" class="${ok?'on':'p'}">${ic(ok?'x':'check')}${ok?'Скасувати позначку':'Готово'}</button>${ok?'':`<button class="fix" data-a="swap" data-v="${x[0]}">${ic('swap')}Замінити</button>`}</div></div>`};
+ const C=2*Math.PI*36,td=S.days[day()]||[],wk=new Date();wk.setDate(wk.getDate()-(wk.getDay()+6)%7);
+ const week=Object.keys(S.days).filter(d=>d>=day(wk)&&(S.days[d].length||Object.values(meta(d).done||{}).some(Boolean))).length;
+ return `<span class="mut">${fmt(day())}</span><h1>Сьогодні</h1><div class="chips">${Object.keys(PLANS).map(k=>`<button class="${k===n?'on':''}" data-a="day" data-v="${k}">${k}</button>`).join('')}</div>
+ ${S.hint?'':`<div class="card hint">${ic('info')}<span style="flex:1">Натисніть на вправу, щоб побачити техніку й записати підхід. «Замінити» допоможе, якщо тренажер зайнятий.</span><button data-a="hint" aria-label="Закрити підказку">${ic('x')}</button></div>`}
+ <div class="card hero"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--soft)" stroke-width="10"/>${fin?`<circle cx="42" cy="42" r="36" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*fin/p.length} ${C}" transform="rotate(-90 42 42)"/>`:''}<text x="42" y="50" text-anchor="middle">${fin}/${p.length}</text></svg><div><b>Виконано вправ: ${fin} з ${p.length}</b><span class="mut">${left.length?'Залишилось: '+left.length+' · усе тренування ≈ '+(n===Object.keys(PLANS)[0]?'90':'75–80')+' хв':'Тренування завершено. Гарна робота!'}</span></div></div>
+ <div class="stats"><div class="card">${ic('layers')}<b>${td.length}</b><span>підходів сьогодні</span></div><button class="card" data-a="why" data-v="vol">${ic('bell')}<b>${Math.round(td.reduce((s,v)=>s+v.w*v.r,0)).toLocaleString('uk-UA')}</b><span>кг загалом ${ic('info')}</span></button><div class="card">${ic('fire')}<b>${week}/2</b><span>за цей тиждень</span></div></div>
+ ${td.length?`<button class="big" data-a="sum" data-v="${day()}" style="margin-bottom:12px">${ic('trophy')}Підсумок тренування</button>`:''}
+ ${tip('Перед початком','<b>Розминка:</b> 5–10 хв і 2–3 легкі підходи в першій вправі. Їх не записуйте, щоб вони не рахувались як робочі.<br><br><b>Запас повторень</b> — скільки ще ви могли б зробити з чистою технікою. У базових вправах (жими, тяги, присідання) залишайте 1–3, в ізольованих останній підхід робіть майже до відмови (0–1).')}
+ ${left.map(card).join('')}${fin?`<h2>${ic('check')}Виконані</h2>`+p.filter(isDone).map(card).join(''):''}`}
+function swapView(){const x=Object.values(PLANS).flat().find(v=>v[0]===swapping),now=cur_(x),o=BY[x[0]];
+ const busy=new Set(Object.values(PLANS).find(p=>p.includes(x)).filter(v=>v!==x).flatMap(v=>[v[0],cur_(v)]));
+ const all=EX.filter(e=>e.m===o.m&&e.id!==now&&!busy.has(e.id));
+ // спершу рекомендована, далі інше обладнання
+ const rank=e=>e.id===x[0]?0:e.id===x[5]?1:e.f===o.f?2:3;all.sort((a,b)=>rank(a)-rank(b));
+ const byEq=all.filter(e=>!equip2||e.q===equip2),list=byEq.filter(e=>hasA(e,att2));
+ const btn=e=>{const r=e.id===x[0]?2:e.id===x[5]?1:0;return `<button class="ex${r?' rec r'+r:''}" data-a="choose" data-v="${e.id}"><img loading="lazy" src="${e.i[0]}" alt=""><span>${badge(r)}${e.n}<small>${eqTxt(e)}</small></span></button>`};
+ const group=(h,l)=>l.length?`<h2>${h}</h2>`+l.map(btn).join(''):'';
+ return `${back}<h1>Заміна</h1><p class="mut">Замість «${BY[now].n}». Оберіть вправу на ту саму групу мʼязів: ${MU[o.m].toLowerCase()}. Спочатку показані найближчі варіанти.</p><div class="chips">${[['','Усе'],...Object.entries(EQ)].filter(([k])=>!k||all.some(e=>e.q===k)).map(([k,v])=>`<button class="${k===equip2?'on':''}" data-a="eq2" data-v="${k}">${v}</button>`).join('')}</div>${attChips(byEq,att2,'att2')}`+
+ group('Найближчі варіанти',list.filter(e=>rank(e)<3))+group('Інші вправи на цю групу',list.filter(e=>rank(e)===3))+(list.length?'':'<p class="mut">Немає вправ із такими фільтрами.</p>')}
+function weights(){const h=(S.prof&&S.prof.hist)||[];if(!h.length)return'';
+ const T=d=>new Date(d+'T12:00').getTime(),l=h.slice(-26),a=l[0],z=l[l.length-1],vs=l.map(v=>v.w),mn=Math.min(...vs),mx=Math.max(...vs),span=T(z.d)-T(a.d);
+ const pt=l.map(v=>[10+(span?(T(v.d)-T(a.d))/span*300:150),90-(mx===mn?.5:(v.w-mn)/(mx-mn))*70]);
+ let note='Додайте зважування наступного тижня, щоб побачити графік.';
+ const days=span/864e5;if(l.length>1)note='Темп можна оцінити після двох тижнів записів.';
+ if(days>=14){const r=(z.w-a.w)/(days/7),lo=z.w*.0025,hi=z.w*.005;note=`У середньому ${r>=0?'+':'−'}${Math.abs(r).toFixed(2)} кг на тиждень. `+(r<lo?'Нижче цілі: спробуйте додати 200–300 ккал на день.':r>hi?'Швидше за ціль: трохи зменште калорії.':'Це в межах цілі.')}
+ return `<h2>${ic('up')}Вага тіла</h2><div class="card">${l.length>1?`<svg viewBox="0 0 320 112" width="100%" role="img" aria-label="Графік ваги від ${a.w} до ${z.w} кг"><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${pt.join(' ')}"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ac)"/>`).join('')}<g fill="var(--mut)" font-size="12"><text x="4" y="12">${mx} кг</text><text x="4" y="108">${mn} кг</text></g></svg>`:''}<p style="margin:6px 0">${note}</p>${h.slice(-6).reverse().map(v=>`<div class="row" style="margin-top:8px"><span>${fmt(v.d)}</span><b>${esc(v.w)} кг</b><button class="fix" data-a="wdel" data-v="${v.d}" aria-label="Видалити зважування">${ic('x')}</button></div>`).join('')}</div>`}
+function me(){const p=S.prof||{},w=p.w;
+ return `<h1>Мої дані</h1><div class="row"><label>Вага, кг<input id="pw" inputmode="decimal" value="${esc(w||'')}"></label><label>Зріст, см<input id="ph" inputmode="numeric" value="${esc(p.h||'')}"></label></div><button class="p big" data-a="save" style="margin-top:12px">Зберегти</button><p id="pm" class="mut"></p><span class="mut">«Зберегти» також записує вагу в графік за сьогодні.</span>${weights()}
+ ${w?`<h2>${ic('up')}Ціль: мʼязова маса</h2><div class="card">Білок: <b>${Math.round(w*1.6)}–${Math.round(w*2)} г на день</b>, за 3–5 прийомів.<br><span class="mut">Це 1,6–2 г на кожен кілограм вашої ваги.</span><br>Приріст ваги: <b>${(w*.0025).toFixed(1)}–${(w*.005).toFixed(1)} кг на тиждень</b>.<br>Якщо 2–3 тижні вага не росте, додайте приблизно 200–300 ккал на день.<br>Сон: 7–9 годин.</div><p class="mut">Загальні орієнтири для здорової дорослої людини. Зважуйтесь зранку й оновлюйте вагу раз на тиждень.</p>`:'<p class="mut">Введіть вагу й зріст, щоб побачити орієнтири з харчування.</p>'}`}
+function advice(id){const x=slot(id);if(!x){const n=norm(id);return `<div class="card"><div class="tags">${tag('info','поза програмою')}${tag('layers',`${n[1]} × ${n[2]}–${n[3]}${unit(id)}`)}${tag('clock','відпочинок '+n[4]+' с')}</div><p class="mut" style="margin:10px 0 0">Орієнтовна норма. Підходи запишуться в журнал, але вправа не зарахується в програму. Щоб зарахувалась, оберіть її через «Замінити».</p></div>`}const prev=sets(id).find(h=>h[0]!==day());let s='Перший раз: почніть з легкої ваги й підберіть таку, щоб у запасі лишалось 2–3 повторення.';
+ if(prev){const a=prev[1],w=Math.max(...a.map(v=>v.w)),top=a.filter(v=>v.w===w&&v.r>=x[3]).length>=x[1];
+  s=!w?a.filter(v=>v.r>=x[3]).length>=x[1]&&id==='Pullups'?'Усі підходи на верхній межі. Додайте 2,5–5 кг на поясі.':'Спробуйте зробити на 1–2 повторення більше, ніж минулого разу.':top?`Минулого разу всі підходи виконані. Додайте вагу: спробуйте ${w+(x[4]>=150?2.5:1)}–${w+(x[4]>=150?5:2.5)} кг.`:`Візьміть ${w} кг і додайте повторення, поки не буде ${x[1]} × ${x[3]}.`}
+ return `<div class="card"><div class="tags">${tag('layers',`${x[1]} × ${x[2]}–${x[3]}${unit(id)}`)}${tag('clock','відпочинок '+x[4]+' с')}${tag('check',`записано ${count(x)} з ${x[1]}`,'g')}</div><p style="margin:10px 0 0">${ic('up')} ${s}</p></div>`}
+const WHY={vol:['Кг загалом','Сума «вага × повторення» за всі записані підходи. Вправи з власною вагою сюди не входять.'],time:['Тривалість','Час від першого до останнього записаного підходу. Розминка не враховується.']};
+let att='',att2='',equip2='',edit=null,sum=null;
+function view(){if(cur)return detail();if(sum)return summary(sum);if(swapping)return swapView();if(tab==='today')return today();if(tab==='me')return me();
+ if(tab==='map')return `<h1>Мій зал</h1><input id="q" type="search" placeholder="Пошук вправи" value="${esc(q)}"><div class="body">${body(true)}${body(false)}</div><div class="chips">${Object.keys(MU).map(m=>`<button class="${m===muscle?'on':''}" data-a="mus" data-v="${m}">${MU[m]}</button>`).join('')}</div><div class="chips">${[['','Усе'],...Object.entries(EQ)].map(([k,v])=>`<button class="${k===equip?'on':''}" data-a="eq" data-v="${k}">${v}</button>`).join('')}</div><div id="list">${listHTML()}</div>`;
+ return logView()}
+function logView(){const ds=Object.keys(S.days).filter(d=>S.days[d].length).sort().reverse();
+ return `<h1>Журнал</h1><p id="status"></p><p class="mut">Торкніться підходу, щоб виправити його.</p>`+(ds.length?ds.map(d=>{const g={};S.days[d].forEach(s=>(g[s.e]=g[s.e]||[]).push(s));return `<h2>${fmt(d)}</h2><button data-a="sum" data-v="${d}" style="margin-bottom:10px">${ic('trophy')}Підсумок</button>`+Object.entries(g).filter(([i])=>BY[i]).map(([i,a])=>`<div class="card"><b style="display:block;margin-bottom:8px">${BY[i].n}</b>${chips(d,a)}</div>`).join('')}).join(''):'<p class="mut">Тут зʼявляться ваші тренування. Відкрийте вправу й запишіть перший підхід.</p>')+
+ `<h2>Резервна копія</h2><p class="mut">Містить підходи, позначки, заміни, вагу та зріст.</p>${window.claude?'':`<div class="row" style="margin-bottom:8px"><button class="p" data-a="fsave">${ic('copy')}Зберегти у файл</button></div>`}<label style="display:block;margin-bottom:8px">Відновити з файлу<input id="bf" type="file" accept=".json,application/json,text/plain"></label><textarea id="bk" rows="3" placeholder="Щоб відновити, вставте сюди збережену копію"></textarea><div class="row" style="margin-top:8px"><button data-a="exp">${ic('copy')}Скопіювати</button><button data-a="imp">Відновити</button></div><p id="msg" class="mut"></p><p class="mut">Фото вправ: free-exercise-db (суспільне надбання).</p>`}
+function render(){$('#app').innerHTML=view();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));status()}
+let end=0,iv=null,ac=null;
+let total=1;
+function tick(){$('#bar').style.width=Math.max(0,(end-Date.now())/total/10)+'%';const s=Math.ceil((end-Date.now())/1000);$('#tv').textContent=s>0?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Час!';
+ if(s<=0){clearInterval(iv);iv=null;try{const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.6)}catch(e){}}}
+function rest(s){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}total=s||1;end=Date.now()+s*1000;$('#timer').style.display='block';clearInterval(iv);iv=setInterval(tick,250);tick()}
+const backup=()=>JSON.stringify({v:2,days:S.days,meta:S.meta,prof:S.prof});
+async function saveFile(){const name='gym-backup-'+day()+'.json',f=new File([backup()],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();$('#msg').textContent='Файл збережено: '+name}
+const isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},fin=Number.isFinite;
+// об'єднує копію з наявними даними; підтримує й старий формат (лише підходи)
+function restore(text){try{const o=JSON.parse(text),full=o&&o.v===2,days=obj(full?o.days:o);let n=0,found=false;const touched=new Set();
+ for(const[d,l]of Object.entries(days)){if(!isDay(d)||!Array.isArray(l))continue;found=true;const have=S.days[d]=S.days[d]||[];touched.add(d);l.forEach(s=>{if(s&&BY[s.e]&&fin(s.r)&&fin(s.w)&&fin(s.t)&&!have.some(x=>x.t===s.t)){have.push({e:s.e,w:s.w,r:s.r,t:s.t});n++}})}
+ if(full){for(const[d,m]of Object.entries(obj(o.meta))){if(!isDay(d))continue;const cur=S.meta[d]||{},done={},swap={};
+   for(const[k,v]of Object.entries(obj(obj(m).done)))if(BY[k]&&typeof v==='boolean')done[k]=v;
+   for(const[k,v]of Object.entries(obj(obj(m).swap)))if(BY[k]&&Array.isArray(v))swap[k]=v.filter(i=>BY[i]);
+   S.meta[d]={done:{...done,...cur.done},swap:{...swap,...cur.swap}};S.days[d]=S.days[d]||[];touched.add(d);found=true}
+  const p=o.prof;if(p&&fin(p.w)&&fin(p.h)){const by={};[...(Array.isArray(p.hist)?p.hist:[]),...((S.prof||{}).hist||[])].forEach(v=>{if(v&&isDay(v.d)&&fin(v.w))by[v.d]={d:v.d,w:v.w}});
+   S.prof={w:(S.prof||p).w,h:(S.prof||p).h,hist:Object.keys(by).sort().map(k=>by[k])};changed('profile');found=true}}
+ if(!found)throw 0;touched.forEach(changed);render();$('#msg').textContent='Копію відновлено. Додано підходів: '+n}catch(e){$('#msg').textContent='Це не схоже на резервну копію.'}}
+document.addEventListener('change',e=>{if(e.target.id==='bf'&&e.target.files[0])e.target.files[0].text().then(restore)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;att='';$('#list').innerHTML=listHTML()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;let top=false;
+ if(a==='why'){$('#st').textContent=WHY[v][0];$('#sx').textContent=WHY[v][1];$('#sheet').classList.add('show');return}
+ if(a==='close'){if(b.id!=='sheet'||ev.target===b)$('#sheet').classList.remove('show');return}
+ if(a==='tab'){tab=v;cur=null;swapping=null;sum=null;edit=null;top=true}
+ else if(a==='mus'){muscle=v;q='';att=''}else if(a==='eq'){equip=v;att=''}else if(a==='att')att=v
+ else if(a==='att2')att2=v
+ else if(a==='open'){edit=null;cur=v;top=true}else if(a==='back'){if(cur){cur=null;edit=null}else if(sum)sum=null;else swapping=null;top=true}else if(a==='day')pick=v
+ else if(a==='swap'){swapping=v;equip2='';att2='';top=true}else if(a==='eq2'){equip2=v;att2=''}
+ else if(a==='choose'){const d=day(),l=((meta().swap||{})[swapping]||[]).filter(i=>i!==v);pick=pick||suggest();setMeta('swap',swapping,[...l,v]);swapping=null;top=true}
+ else if(a==='mark'){const x=Object.values(PLANS).flat().find(y=>y[0]===v),n=!isDone(x);pick=pick||(cur?Object.keys(PLANS).find(k=>PLANS[k].includes(x)):suggest());setMeta('done',v,n);if(n)toast('Вправу виконано');if(cur&&n){cur=null;edit=null;tab='today';top=true}if(n&&(S.days[day()]||[]).length&&PLANS[pick].every(isDone)){sum=day();cur=null;top=true}}
+ else if(a==='save'){const w=parseFloat($('#pw').value.replace(',','.')),h=parseInt($('#ph').value,10);if(!(w>30&&w<250&&h>120&&h<230)){$('#pm').textContent='Перевірте вагу (кг) і зріст (см).';return}const hist=((S.prof&&S.prof.hist)||[]).filter(v=>v.d!==day());hist.push({d:day(),w});S.prof={w,h,hist:hist.slice(-500)};changed('profile');toast('Збережено')}
+ else if(a==='step'){const[i,n]=v.split('|'),f=$('#'+i),x=Math.max(i==='r'?1:0,(parseFloat(f.value.replace(',','.'))||0)+ +n);f.value=Math.round(x*100)/100;return}
+ else if(a==='wdel'){const hist=(S.prof.hist||[]).filter(x=>x.d!==v),l=hist[hist.length-1];S.prof={...S.prof,hist,w:l?l.w:S.prof.w};changed('profile')}
+ else if(a==='use'){const[w,r]=v.split('|');$('#w').value=+w||'';$('#r').value=r;return}
+ else if(a==='edit'){const[d,ts]=v.split('|'),s=(S.days[d]||[]).find(x=>String(x.t)===ts);if(!s)return;edit={d,t:s.t};cur=s.e;render();$('#form').scrollIntoView({block:'center'});return}
+ else if(a==='cancel')edit=null
+ else if(a==='sum'){sum=v;cur=null;top=true}
+ else if(a==='hint'){S.hint=1;persist()}
+ else if(a==='pause')return b.classList.toggle('pause');
+ else if(a==='rest')return rest(+v);else if(a==='tplus')return rest(Math.max(0,(end-Date.now())/1000)+30);
+ else if(a==='tstop'){clearInterval(iv);$('#timer').style.display='none';return}
+ else if(a==='add'){const w=parseFloat($('#w').value.replace(',','.'))||0,r=parseInt($('#r').value,10);if(!(r>0)||w<0){$('#r').focus();$('#r').placeholder='введіть';return}
+  const old=edit&&(S.days[edit.d]||[]).find(s=>s.t===edit.t&&s.e===cur);
+  if(old){const d=edit.d;S.days[d]=S.days[d].map(s=>s===old?{...s,w,r}:s);edit=null;changed(d);toast('Зміни збережено');render();return}
+  const d=day();(S.days[d]=S.days[d]||[]).push({e:cur,w,r,t:Date.now()});changed(d);toast('Підхід записано');rest((slot(cur)||norm(cur))[4])}
+ else if(a==='del'){const[d,t]=v.split('|');S.days[d]=S.days[d].filter(s=>String(s.t)!==t);if(edit&&String(edit.t)===t)edit=null;changed(d)}
+ else if(a==='exp'){const t=backup(),m=$('#msg');$('#bk').value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>m.textContent='Скопійовано. Збережіть у Нотатках.',()=>{$('#bk').select();m.textContent='Виділіть і скопіюйте текст вручну.'});return}
+ else if(a==='fsave'){saveFile();return}
+ else if(a==='imp'){restore($('#bk').value);return}
+ render();if(top)scrollTo(0,0)});
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
+render();
+</script></body></html>
