@@ -57,6 +57,7 @@ nav button{flex:1;flex-direction:column;gap:3px;background:none;font-size:11px;p
 .seg{display:flex;gap:4px;background:var(--card);border-radius:28px;padding:4px}.seg button{flex:1;min-height:44px;background:none;color:var(--mut);font-weight:600;font-size:15px}.seg button.on{background:var(--tx);color:var(--bg)}
 .prog{display:flex;gap:4px;margin:14px 0 6px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--soft)}.prog i.d{background:var(--ac)}.prog i.c{background:var(--tx)}
 .now{background:var(--card);border-radius:32px;padding:12px;margin:0 -4px}.now .anim{border-radius:22px}.anim::before{content:"";position:absolute;inset:-24px;background:var(--p) center/cover;filter:blur(18px) brightness(.55)}.tech-btn{display:block;position:relative;width:100%;padding:0;border-radius:22px;background:none}.tech-btn .anim{width:100%}.tech-btn>span{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:var(--bg);color:var(--tx);border-radius:16px;padding:6px 12px 6px 9px;font-size:13px}.tech-btn>span .i{width:16px;height:16px}
+.tech-btn>span.mg{top:10px;left:10px;bottom:auto;right:auto;max-width:calc(100% - 20px);background:var(--ac);color:var(--on);font-weight:700}
 .now h1{font-size:23px;line-height:1.2;margin:14px 6px 2px}.now .meta{color:var(--mut);font-size:14px;margin:0 6px}.now .meta b{color:var(--ac)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}.pair label{display:block;text-align:center;font-size:13px}.pair .step{grid-template-columns:44px minmax(0,1fr) 44px;gap:0;background:var(--bg);border-radius:28px;padding:4px;margin:4px 0 0}.pair .step button{min-height:48px;padding:0;border-radius:24px}.pair .step input{background:none;font-size:24px;padding:0;min-height:48px;border-radius:10px;color:var(--tx)}
 @media(max-width:359px){.pair{grid-template-columns:1fr}}
@@ -192,7 +193,7 @@ function today(){const n=pick||suggest(),p=PLANS[n],left=p.filter(x=>!isDone(x))
  let now='';
  if(x){const id=cur_(x),e=BY[id],r=rx(x,id),c=count(x),ok=isDone(x),f=prefill(id),mine=td.filter(s=>ids(x).has(s.e));
   const bars=Array.from({length:Math.max(r[1],c)},(_,i)=>`<i class="${i<c?'d':i===c&&!ok?'c':''}"></i>`).join('');
-  now=`<section class="now" data-slot="${x[0]}"><button class="tech-btn" data-a="open" data-v="${id}" aria-label="Техніка: ${e.n}"><div class="anim" style="--p:url(${e.i[0]})"><img src="${e.i[0]}" alt="Початкове положення"><img src="${e.i[1]||e.i[0]}" alt="Кінцеве положення"></div><span>${ic('play')}Техніка</span></button>
+  now=`<section class="now" data-slot="${x[0]}"><button class="tech-btn" data-a="open" data-v="${id}" aria-label="Техніка: ${e.n}. Група мʼязів: ${MU[e.m]}"><div class="anim" style="--p:url(${e.i[0]})"><img src="${e.i[0]}" alt="Початкове положення"><img src="${e.i[1]||e.i[0]}" alt="Кінцеве положення"></div><span class="mg">${ic('body')}${MU[e.m]}</span><span>${ic('play')}Техніка</span></button>
   <h1>${e.n}</h1><p class="meta"><b>${ok?'Виконано':`Підхід ${c+1} з ${r[1]}`}</b> · ${r[2]}–${r[3]}${unit(id)||' повт.'} · відпочинок ${r[4]} с${id!==x[0]?' · заміна':''}</p>
   <div class="prog" style="margin:10px 6px 0">${bars}</div>
   <div class="pair"><div>${stepper('w','Вага, кг',f.w,2.5,'decimal')}</div><div>${stepper('r',id==='Plank'?'Секунди':'Повторення',f.r,1,'numeric')}</div></div>
@@ -201,7 +202,7 @@ function today(){const n=pick||suggest(),p=PLANS[n],left=p.filter(x=>!isDone(x))
   <p class="advice">${adviceText(id,x)}${f.prev?`<br>Минулого разу: ${f.prev[1].map(s=>esc(setTxt(s))).join(', ')}`:''}</p>
   <button class="link" data-a="mark" data-v="${x[0]}">${ok?'Скасувати позначку «виконано»':'Позначити виконаною без запису'}</button></section>`}
  else now=`<section class="now" style="padding:28px 20px;text-align:center"><h1 style="margin-top:0">Тренування завершено</h1><p class="meta" style="margin-bottom:18px">Гарна робота!</p><button class="p big" data-a="sum" data-v="${day()}">${ic('trophy')}Переглянути підсумок</button></section>`;
- const li=v=>{const id=cur_(v),r=rx(v,id),c=count(v),ok=isDone(v);return `<button class="li slot${ok?' ok':''}" data-a="focus" data-v="${v[0]}"><img loading="lazy" src="${BY[id].i[0]}" alt=""><span>${BY[id].n}<small>${r[1]} × ${r[2]}–${r[3]}${unit(id)}${c?` · записано ${c}`:''}${id!==v[0]?' · заміна':''}</small></span>${ok?ic('check'):''}</button>`};
+ const li=v=>{const id=cur_(v),r=rx(v,id),c=count(v),ok=isDone(v);return `<button class="li slot${ok?' ok':''}" data-a="focus" data-v="${v[0]}"><img loading="lazy" src="${BY[id].i[0]}" alt=""><span>${BY[id].n}<small>${MU[BY[id].m]} · ${r[1]} × ${r[2]}–${r[3]}${unit(id)}${c?` · записано ${c}`:''}${id!==v[0]?' · заміна':''}</small></span>${ok?ic('check'):''}</button>`};
  const next=left.filter(v=>v!==x),done_=p.filter(v=>v!==x&&isDone(v));
  return `<div class="sub"><span>${fmt(day())} · тиждень ${week}/2</span><button class="link" data-a="why" data-v="warm">${ic('info')}Розминка</button></div>
  <div class="seg">${Object.keys(PLANS).map(k=>`<button class="${k===n?'on':''}" data-a="day" data-v="${k}">${dayTitle(k)}</button>`).join('')}</div>
